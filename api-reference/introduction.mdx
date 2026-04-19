@@ -1,0 +1,65 @@
+---
+title: "MZR Icons REST API overview"
+description: "The MZR Icons REST API lets you fetch icons, search by keyword, and list categories from any stack. Public endpoints are free with no authentication required."
+---
+
+The MZR Icons REST API gives you programmatic access to the full icon library. Use it to fetch individual icons by name, search across the entire catalog by keyword or tag, filter by category, and paginate through results. All responses are JSON, and public endpoints require no authentication.
+
+## Base URL
+
+```
+https://icons.mzrdev.com/api
+```
+
+## Response format
+
+Every endpoint returns `application/json`. List responses include a `data` array and a `meta` object with pagination details. Single-resource responses return a flat object.
+
+## Rate limits
+
+Public (unauthenticated) requests are limited to **1,000 requests per hour** per IP address. If you need higher limits, [authenticate with an API key](/api-reference/authentication) to access Pro tier rate limits.
+
+## Quick start
+
+Fetch the first page of icons with a single curl command:
+
+```bash
+curl https://icons.mzrdev.com/api/icons
+```
+
+The response looks like this:
+
+```json
+{
+  "data": [
+    {
+      "name": "arrow-right",
+      "category": "arrows",
+      "tags": ["direction", "next"],
+      "svg": "<svg>...</svg>"
+    }
+  ],
+  "meta": {
+    "total": 450,
+    "page": 1,
+    "limit": 50
+  }
+}
+```
+
+## Endpoints
+
+<CardGroup cols={2}>
+  <Card title="List icons" icon="list" href="/api-reference/icons/list">
+    Retrieve all icons with optional filtering and pagination.
+  </Card>
+  <Card title="Get icon" icon="image" href="/api-reference/icons/get">
+    Fetch a single icon by name and retrieve its SVG markup.
+  </Card>
+  <Card title="Search icons" icon="magnifying-glass" href="/api-reference/icons/search">
+    Search across names, tags, and categories by keyword.
+  </Card>
+  <Card title="List categories" icon="folder" href="/api-reference/categories">
+    Browse all icon categories with their icon counts.
+  </Card>
+</CardGroup>

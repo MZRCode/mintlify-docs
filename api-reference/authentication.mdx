@@ -1,0 +1,61 @@
+---
+title: "Authenticate with the MZR Icons API"
+description: "Most endpoints are open and require no key. Use an API key to access Pro features and unlock higher rate limits beyond the default 1,000 requests per hour."
+---
+
+The MZR Icons API is designed to be accessible without any credentials for most common use cases. Public endpoints — listing icons, fetching a single icon, searching, and browsing categories — are open and free. If your application needs higher rate limits or access to Pro features, you can authenticate requests with an API key.
+
+<Note>
+Most use cases do not require authentication. You can start fetching icons immediately without signing up or generating a key.
+</Note>
+
+## Public access
+
+The following endpoints work without any authentication:
+
+- `GET /api/icons` — list all icons
+- `GET /api/icons/:name` — fetch a single icon
+- `GET /api/icons/search` — search icons
+- `GET /api/categories` — list categories
+
+Public requests are rate-limited to 1,000 requests per hour per IP address.
+
+## API key authentication
+
+To access Pro features or raise your rate limit, obtain an API key from your [account dashboard](https://mzrdev.com/dashboard). Pass the key in the `Authorization` header of every request:
+
+```
+Authorization: Bearer YOUR_API_KEY
+```
+
+### Example: curl
+
+```bash
+curl https://icons.mzrdev.com/api/icons \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+### Example: JavaScript fetch
+
+```javascript
+const response = await fetch("https://icons.mzrdev.com/api/icons", {
+  headers: {
+    Authorization: "Bearer YOUR_API_KEY",
+  },
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+## Invalid key response
+
+If your API key is missing, malformed, or revoked, the API returns a `401 Unauthorized` response:
+
+```json
+{
+  "error": "Invalid API key"
+}
+```
+
+Check that you are passing the key in the `Authorization` header and that it matches the key shown in your dashboard exactly. Keys are case-sensitive.

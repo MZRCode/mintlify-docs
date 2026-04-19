@@ -1,0 +1,140 @@
+---
+title: "MZR Icons library: hundreds of SVG icons"
+description: "Browse and use hundreds of SVG icons across ten categories, delivered via CDN, npm, or the REST API — all on a consistent 24px grid."
+---
+
+MZR Icons is a comprehensive icon library with hundreds of SVG icons designed in a clean outline/stroke style on a consistent 24px grid. You can use icons in your projects via a CDN URL, the npm package, or the REST API — no build step required for the simplest case.
+
+## Browse the library
+
+You can explore the full icon library at [icons.mzrdev.com](https://icons.mzrdev.com). The site lets you search by name, filter by category, and copy CDN URLs or icon names directly.
+
+<Tip>Bookmark [icons.mzrdev.com](https://icons.mzrdev.com) to quickly find icon names while you build.</Tip>
+
+## Categories
+
+Icons are organized into ten categories covering common UI patterns:
+
+<CardGroup cols={2}>
+  <Card title="Arrows" icon="arrow-right">
+    Directional icons for navigation, sorting, and flow indicators.
+  </Card>
+  <Card title="UI controls" icon="sliders">
+    Interface elements like search, filter, close, and menu.
+  </Card>
+  <Card title="Navigation" icon="compass">
+    Routing and wayfinding icons including home, map pin, and links.
+  </Card>
+  <Card title="Social" icon="share-2">
+    Social network icons for GitHub, Twitter, LinkedIn, and more.
+  </Card>
+  <Card title="Media" icon="play">
+    Audio and video controls: play, pause, camera, microphone.
+  </Card>
+  <Card title="Files" icon="file">
+    Document actions including upload, download, edit, and trash.
+  </Card>
+  <Card title="Commerce" icon="shopping-cart">
+    E-commerce icons for cart, credit card, wallet, and tags.
+  </Card>
+  <Card title="Communication" icon="mail">
+    Messaging icons for mail, phone, chat, and notifications.
+  </Card>
+  <Card title="Data" icon="bar-chart-2">
+    Charts and information icons: bar chart, pie chart, database, table.
+  </Card>
+  <Card title="Weather" icon="cloud">
+    Weather condition icons including sun, rain, wind, and snow.
+  </Card>
+</CardGroup>
+
+For a full list of categories and their icons, see the [categories reference](/icons/categories).
+
+## Icon naming convention
+
+All icon names use kebab-case. Multi-word icons separate each word with a hyphen:
+
+| Icon name | Example |
+|-----------|---------|
+| `arrow-right` | Single chevron pointing right |
+| `user-circle` | User avatar in a circle |
+| `chart-bar` | Vertical bar chart |
+| `external-link` | Link with outbound arrow |
+
+When you know the category of icon you need but not the exact name, browse by category at [icons.mzrdev.com](https://icons.mzrdev.com) or [search the API](/icons/search).
+
+## Referencing icons
+
+### CDN
+
+The fastest way to use an icon is with the CDN URL. Replace `:name` with the icon's kebab-case name:
+
+```
+https://icons.mzrdev.com/icon/:name.svg
+```
+
+For example, to embed `arrow-right` as an `<img>` element:
+
+```html index.html
+<img src="https://icons.mzrdev.com/icon/arrow-right.svg" alt="Arrow right" width="24" height="24" />
+```
+
+Or reference it in CSS:
+
+```css styles.css
+.icon-home {
+  background-image: url('https://icons.mzrdev.com/icon/home.svg');
+  width: 24px;
+  height: 24px;
+}
+```
+
+### npm package
+
+Install the package and import icons as inline SVG components:
+
+<CodeGroup>
+
+```bash npm
+npm install @mzrdev/icons
+```
+
+```bash yarn
+yarn add @mzrdev/icons
+```
+
+```bash pnpm
+pnpm add @mzrdev/icons
+```
+
+</CodeGroup>
+
+```javascript app.js
+import { ArrowRight, Home } from '@mzrdev/icons';
+
+// React example
+function App() {
+  return (
+    <div>
+      <Home size={24} />
+      <ArrowRight size={24} />
+    </div>
+  );
+}
+```
+
+### REST API
+
+Use the API to fetch icon metadata, search by name, or list available icons programmatically:
+
+```bash curl
+curl https://icons.mzrdev.com/api/icons
+```
+
+See the [search and discovery guide](/icons/search) for full API usage, including filtering by category and keyword search.
+
+## Library updates
+
+The MZR Icons library is updated regularly with new icons and categories. When new icons ship, you get them automatically via the CDN and API with no changes needed on your end. If you pin to a specific npm version, update the package to access new additions.
+
+<Note>Follow the [MZR Icons changelog](https://icons.mzrdev.com) on the main site to stay informed about new releases and additions.</Note>

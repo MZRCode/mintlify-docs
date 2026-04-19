@@ -1,0 +1,83 @@
+---
+title: "GET /api/categories — list icon categories"
+description: "GET /api/categories returns all icon category slugs, display labels, and per-category icon counts. Use it to build category filters and navigation menus."
+---
+
+The categories endpoint returns a complete list of icon categories, including a human-readable label and the number of icons in each category. Use this to populate a category filter dropdown, a sidebar navigation menu, or any UI element that lets users browse icons by group.
+
+```
+GET https://icons.mzrdev.com/api/categories
+```
+
+## Query parameters
+
+This endpoint takes no query parameters.
+
+## Response fields
+
+<ResponseField name="data" type="array" required>
+  List of category objects.
+
+  <Expandable title="Category object properties">
+    <ResponseField name="data[].name" type="string" required>
+      The category slug used in API requests (e.g., `arrows`). Pass this value as the `category` parameter when calling the [list](/api-reference/icons/list) or [search](/api-reference/icons/search) endpoints.
+    </ResponseField>
+    <ResponseField name="data[].label" type="string" required>
+      The human-readable display name (e.g., `Arrows`). Use this in your UI.
+    </ResponseField>
+    <ResponseField name="data[].count" type="integer" required>
+      The number of icons in this category.
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+## Code examples
+
+<CodeGroup>
+
+```bash curl
+curl "https://icons.mzrdev.com/api/categories"
+```
+
+```javascript JavaScript
+const response = await fetch("https://icons.mzrdev.com/api/categories");
+const { data } = await response.json();
+
+// Render a category filter
+data.forEach(({ name, label, count }) => {
+  console.log(`${label} (${count} icons) — slug: ${name}`);
+});
+
+// Fetch icons for a selected category
+const selected = "arrows";
+const icons = await fetch(
+  `https://icons.mzrdev.com/api/icons?category=${selected}`
+).then((r) => r.json());
+
+console.log(icons.data);
+```
+
+</CodeGroup>
+
+## Example response
+
+```json
+{
+  "data": [
+    {
+      "name": "arrows",
+      "label": "Arrows",
+      "count": 32
+    },
+    {
+      "name": "ui-controls",
+      "label": "UI Controls",
+      "count": 67
+    }
+  ]
+}
+```
+
+<Tip>
+Cache the categories response in your application. Categories change infrequently, so fetching them once at startup (or at build time for static sites) avoids unnecessary API calls.
+</Tip>

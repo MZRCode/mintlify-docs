@@ -1,0 +1,94 @@
+{
+  "projectType": "saas",
+  "projectName": "MZR Icons",
+  "projectDescription": "A comprehensive icon library and delivery service providing icons via CDN, API, and package integrations for web and app development.",
+  "theme": "luma",
+  "primaryColor": "#6366F1",
+  "lightColor": "#818CF8",
+  "darkColor": "#4F46E5",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "usage/cdn",
+              "usage/npm-package",
+              "usage/react",
+              "usage/vue",
+              "usage/svg"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/size",
+              "customization/color",
+              "customization/styling"
+            ]
+          },
+          {
+            "group": "Icon Library",
+            "pages": [
+              "icons/overview",
+              "icons/categories",
+              "icons/search"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/icons/list",
+              "api-reference/icons/get",
+              "api-reference/icons/search",
+              "api-reference/categories"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Large icon library with hundreds of icons",
+    "CDN delivery for fast icon loading",
+    "NPM package for framework integration",
+    "React and Vue component support",
+    "SVG and icon font formats",
+    "REST API for programmatic access",
+    "Customizable size and color",
+    "Category-based icon organization",
+    "Icon search and discovery"
+  ],
+  "publicApiSurface": [
+    "GET /api/icons — list all icons",
+    "GET /api/icons/:name — get a specific icon",
+    "GET /api/icons/search?q= — search icons",
+    "GET /api/categories — list icon categories",
+    "CDN URL: https://icons.mzrdev.com/icon/:name.svg",
+    "npm install @mzrdev/icons",
+    "<Icon name=\"...\" /> React component",
+    "useIcon() hook"
+  ]
+}

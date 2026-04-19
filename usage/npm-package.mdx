@@ -1,0 +1,100 @@
+---
+title: "Use the MZR Icons npm package"
+description: "Install @mzrdev/icons to import icon SVG strings as named exports in any JavaScript or TypeScript project. Includes type declarations and tree shaking support."
+---
+
+The `@mzrdev/icons` package gives you every icon as a named export — a raw SVG string you can inject into the DOM, pass to a framework component, or manipulate programmatically. This approach works in any JavaScript environment and requires no CDN requests at runtime.
+
+## Installation
+
+<CodeGroup>
+```bash npm
+npm install @mzrdev/icons
+```
+
+```bash yarn
+yarn add @mzrdev/icons
+```
+
+```bash pnpm
+pnpm add @mzrdev/icons
+```
+</CodeGroup>
+
+## Import SVG strings
+
+Each icon is exported as a named constant containing the full SVG markup. Icon names are exported in PascalCase.
+
+```javascript
+import { ArrowRight, X, StarFilled } from '@mzrdev/icons';
+
+console.log(ArrowRight);
+// '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" ...>...</svg>'
+```
+
+## Inject into the DOM
+
+### Vanilla JavaScript
+
+Use `innerHTML` to render an SVG string directly into an element:
+
+```javascript
+import { ArrowRight } from '@mzrdev/icons';
+
+const container = document.getElementById('icon-container');
+container.innerHTML = ArrowRight;
+```
+
+### React (dangerouslySetInnerHTML)
+
+```jsx
+import { ArrowRight } from '@mzrdev/icons';
+
+function ArrowIcon() {
+  return (
+    <span
+      dangerouslySetInnerHTML={{ __html: ArrowRight }}
+      style={{ display: 'inline-flex', width: 24, height: 24 }}
+    />
+  );
+}
+```
+
+<Note>
+  If you're using React, the `@mzrdev/icons/react` subpath export provides an `<Icon>` component that handles this for you. See the [React guide](/usage/react) for details.
+</Note>
+
+## Named export pattern
+
+Every icon in the library has a corresponding named export. The export name is the icon's display name converted to PascalCase:
+
+| Icon name        | Named export     |
+|------------------|------------------|
+| `arrow-right`    | `ArrowRight`     |
+| `chevron-down`   | `ChevronDown`    |
+| `star-filled`    | `StarFilled`     |
+| `file-text`      | `FileText`       |
+| `shopping-cart`  | `ShoppingCart`   |
+
+You can import multiple icons in one statement:
+
+```javascript
+import { ArrowRight, ChevronDown, StarFilled } from '@mzrdev/icons';
+```
+
+## TypeScript support
+
+The package ships with TypeScript declarations. All named exports are typed as `string`, and the package exports an `IconName` type you can use to constrain icon name values in your own components:
+
+```typescript
+import { ArrowRight, type IconName } from '@mzrdev/icons';
+
+function renderIcon(name: IconName): string {
+  // name is constrained to valid icon names at compile time
+  return name;
+}
+```
+
+<Tip>
+  Your editor's autocomplete will list all available icon names when you type `import { ` from `'@mzrdev/icons'`, making it easy to discover icons without leaving your IDE.
+</Tip>

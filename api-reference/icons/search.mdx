@@ -1,0 +1,108 @@
+---
+title: "GET /api/icons/search — search icons by keyword"
+description: "GET /api/icons/search finds icons by keyword, matching against names, tags, and categories. Combine with the category param to narrow results further."
+---
+
+The search endpoint lets you find icons by keyword. It matches your query against icon names, associated tags, and category names, returning a ranked list of results. Use this endpoint to power a search box in your UI or to programmatically discover icons by concept.
+
+```
+GET https://icons.mzrdev.com/api/icons/search?q=arrow
+```
+
+## How search works
+
+A search for `arrow` matches:
+- **Icon names** that contain "arrow" (e.g., `arrow-right`, `arrow-up-circle`)
+- **Tags** that include "arrow" (e.g., icons tagged with `direction`)
+- **Category names** that match (e.g., the `arrows` category)
+
+Results are returned with the most relevant matches first.
+
+## Query parameters
+
+<ParamField query="q" type="string" required>
+  The search keyword or phrase. Required — the endpoint returns a `400 Bad Request` if `q` is missing or empty.
+</ParamField>
+
+<ParamField query="category" type="string">
+  Restrict results to a specific category slug. Combine with `q` to search within a category.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  Maximum number of results to return. There is no explicit upper bound, but smaller limits keep response payloads fast.
+</ParamField>
+
+## Response fields
+
+The response uses the same format as the [list icons](/api-reference/icons/list) endpoint.
+
+<ResponseField name="data" type="array" required>
+  List of matching icon objects, each with `name`, `category`, `tags`, and `svg` fields.
+</ResponseField>
+
+<ResponseField name="meta" type="object" required>
+  Pagination metadata including `total`, `page`, and `limit`.
+</ResponseField>
+
+## Code examples
+
+<CodeGroup>
+
+```bash curl
+# Search for arrow icons
+curl "https://icons.mzrdev.com/api/icons/search?q=arrow"
+
+# Search within a specific category
+curl "https://icons.mzrdev.com/api/icons/search?q=close&category=ui-controls&limit=5"
+```
+
+```javascript JavaScript
+// Search for arrow icons
+const response = await fetch(
+  "https://icons.mzrdev.com/api/icons/search?q=arrow"
+);
+const { data, meta } = await response.json();
+
+console.log(`Found ${meta.total} icons matching "arrow"`);
+data.forEach((icon) => console.log(icon.name));
+
+// Search with category filter
+const filtered = await fetch(
+  "https://icons.mzrdev.com/api/icons/search?" +
+    new URLSearchParams({ q: "close", category: "ui-controls", limit: "5" })
+);
+const result = await filtered.json();
+console.log(result.data);
+```
+
+</CodeGroup>
+
+## Example response
+
+```json
+{
+  "data": [
+    {
+      "name": "arrow-right",
+      "category": "arrows",
+      "tags": ["direction", "next", "forward"],
+      "svg": "<svg>...</svg>"
+    },
+    {
+      "name": "arrow-left",
+      "category": "arrows",
+      "tags": ["direction", "back", "previous"],
+      "svg": "<svg>...</svg>"
+    }
+  ],
+  "meta": {
+    "total": 12,
+    "page": 1,
+    "limit": 20
+  }
+}
+```
+
+<Note>
+For simple name- or tag-based filtering on the full icon list, you can also use the `search` query parameter on the [list icons](/api-reference/icons/list) endpoint. The dedicated search endpoint is better suited for user-facing search boxes where relevance ranking matters.
+</Note>

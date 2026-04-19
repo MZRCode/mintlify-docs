@@ -1,0 +1,167 @@
+---
+title: "Set icon size in MZR Icons"
+description: "Control icon dimensions using the size prop, CSS width and height, or utility classes. MZR Icons default to 24px and scale without quality loss."
+---
+
+MZR Icons default to 24px, but you can resize them in several ways depending on how you're using the library — the `size` prop, CSS properties, or utility classes like Tailwind all work.
+
+## Using the `size` prop
+
+The `size` prop sets both width and height in pixels, keeping icons proportional.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    import { Icon } from "@mzrdev/icons/react";
+
+    export default function Example() {
+      return (
+        <>
+          <Icon name="home" size={16} />  {/* small */}
+          <Icon name="home" size={24} />  {/* default */}
+          <Icon name="home" size={48} />  {/* large */}
+        </>
+      );
+    }
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <template>
+      <MzrIcon name="home" :size="16" />  <!-- small -->
+      <MzrIcon name="home" :size="24" />  <!-- default -->
+      <MzrIcon name="home" :size="48" />  <!-- large -->
+    </template>
+
+    <script setup>
+    import { MzrIcon } from "@mzrdev/icons/vue";
+    </script>
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  The default size is 24px. You only need to pass `size` when you want something different.
+</Note>
+
+## Using CSS width and height
+
+When using raw SVG or CDN `<img>` tags, control size with CSS `width` and `height`.
+
+<CodeGroup>
+
+```html CDN img tag
+<img
+  src="https://icons.mzrdev.com/icon/home.svg"
+  alt="Home"
+  width="32"
+  height="32"
+/>
+```
+
+```css Raw SVG via CSS
+.my-icon {
+  width: 32px;
+  height: 32px;
+}
+```
+
+```html Raw SVG inline
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  style="color: currentColor"
+>
+  <!-- icon paths -->
+</svg>
+```
+
+</CodeGroup>
+
+<Tip>
+  Set both `width` and `height` when sizing with CSS to avoid the browser applying a default aspect ratio that distorts the icon.
+</Tip>
+
+## Using CSS utility classes
+
+Pass a `className` (React) or `class` (Vue) directly onto the icon to control size with utility classes.
+
+<Tabs>
+  <Tab title="React + Tailwind">
+    ```jsx
+    <Icon name="home" className="w-8 h-8" />   {/* 32px */}
+    <Icon name="home" className="w-6 h-6" />   {/* 24px — default */}
+    <Icon name="home" className="w-12 h-12" /> {/* 48px */}
+    ```
+  </Tab>
+  <Tab title="Vue + Tailwind">
+    ```vue
+    <MzrIcon name="home" class="w-8 h-8" />   <!-- 32px -->
+    <MzrIcon name="home" class="w-6 h-6" />   <!-- 24px — default -->
+    <MzrIcon name="home" class="w-12 h-12" /> <!-- 48px -->
+    ```
+  </Tab>
+  <Tab title="Plain CSS class">
+    ```html
+    <img
+      src="https://icons.mzrdev.com/icon/home.svg"
+      alt="Home"
+      class="icon-lg"
+    />
+    ```
+
+    ```css
+    .icon-lg {
+      width: 48px;
+      height: 48px;
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Responsive sizing
+
+Use CSS media queries or Tailwind responsive prefixes to change icon size at different breakpoints.
+
+<Tabs>
+  <Tab title="Tailwind">
+    ```jsx
+    <Icon name="menu" className="w-5 h-5 md:w-6 md:h-6 lg:w-8 lg:h-8" />
+    ```
+  </Tab>
+  <Tab title="CSS media query">
+    ```css
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .nav-icon {
+        width: 32px;
+        height: 32px;
+      }
+    }
+    ```
+
+    ```html
+    <img
+      src="https://icons.mzrdev.com/icon/menu.svg"
+      alt="Menu"
+      class="nav-icon"
+    />
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  SVGs scale infinitely without quality loss, so you can safely use any size from 12px favicon-scale to full-screen hero graphics.
+</Note>

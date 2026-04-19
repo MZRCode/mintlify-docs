@@ -1,0 +1,108 @@
+---
+title: "Use MZR Icons via CDN"
+description: "Embed MZR Icons in any webpage using a CDN URL — no build step, no npm install, and no account required. Just reference the SVG URL and you're done."
+---
+
+The MZR Icons CDN lets you embed icons in any HTML page without installing a package or running a build. Each icon is available as a standalone SVG file served from a global edge network, so you can drop an icon into a static site, a prototype, or an email template with nothing more than a URL.
+
+## How CDN delivery works
+
+Every icon in the library is available at a predictable URL:
+
+```
+https://icons.mzrdev.com/icon/:name.svg
+```
+
+Replace `:name` with the icon's kebab-case name. For example, the `arrow-right` icon is at:
+
+```
+https://icons.mzrdev.com/icon/arrow-right.svg
+```
+
+You can browse available icon names in the [icon library](https://icons.mzrdev.com).
+
+## Use an icon as an `<img>` tag
+
+The simplest way to embed an icon is with an HTML `<img>` tag. The browser fetches the SVG and renders it inline with the rest of the page.
+
+```html
+<img
+  src="https://icons.mzrdev.com/icon/arrow-right.svg"
+  alt="Arrow pointing right"
+  width="24"
+  height="24"
+/>
+```
+
+<Note>
+  Always provide an `alt` attribute. If the icon is purely decorative, use an empty string (`alt=""`) so screen readers skip it.
+</Note>
+
+Icons loaded via `<img>` are isolated from page styles, so CSS `color` and `fill` properties won't affect them. If you need to change colors with CSS, use the inline SVG or background-image approaches below.
+
+## Load SVG inline via fetch
+
+Fetching the SVG and injecting it into the DOM gives you full CSS control over fill, stroke, and dimensions.
+
+```javascript
+async function loadIcon(name, container) {
+  const response = await fetch(`https://icons.mzrdev.com/icon/${name}.svg`);
+  if (!response.ok) throw new Error(`Icon "${name}" not found`);
+  const svg = await response.text();
+  container.innerHTML = svg;
+}
+
+// Usage
+const el = document.getElementById('my-icon');
+loadIcon('arrow-right', el);
+```
+
+Once the SVG is inline, you can target it with CSS:
+
+```css
+#my-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor; /* inherits text color from parent */
+}
+```
+
+## Use as a CSS background image
+
+For icon-only decorative elements — like a button with only an icon — you can reference the CDN URL in CSS:
+
+```css
+.btn-close {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-image: url('https://icons.mzrdev.com/icon/x.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+```
+
+<Warning>
+  CSS background images are not exposed to assistive technologies. If the element conveys meaning, use an `<img>` tag with an `alt` attribute or an inline SVG with `aria-label` instead.
+</Warning>
+
+## Benefits of the CDN approach
+
+- **No build step.** Works in plain HTML pages, email templates, and CMS-powered sites.
+- **Zero dependencies.** Nothing to install or update — the URL is the interface.
+- **Always current.** Icon updates are reflected immediately without touching your code.
+- **Global edge delivery.** Assets are cached and served from edge nodes close to your users.
+
+## Caching and performance
+
+CDN responses include long-lived `Cache-Control` headers. Browsers and intermediate caches store each icon file after the first request, so repeat visits load icons from the local cache with no network round-trip.
+
+<Tip>
+  If you load the same icon in multiple places on a page, a single fetch or `<img>` request is shared across all instances — the browser deduplicates requests to the same URL.
+</Tip>
+
+For pages that use many icons, consider preloading the ones above the fold:
+
+```html
+<link rel="preload" href="https://icons.mzrdev.com/icon/arrow-right.svg" as="image" type="image/svg+xml" />
+```

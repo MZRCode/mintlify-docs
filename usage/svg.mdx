@@ -1,0 +1,150 @@
+---
+title: "Work with MZR Icons as SVG files"
+description: "Use MZR Icons as raw SVG files: download from the CDN, paste inline for CSS control, or load dynamically with fetch(). Includes accessibility best practices."
+---
+
+Every MZR icon is a plain SVG file. You can download individual icons from the CDN, paste them directly into HTML, or load them at runtime with `fetch()`. This page covers each approach and when to reach for one over another.
+
+## Download an SVG from the CDN
+
+Each icon is available at a predictable CDN URL. To download a specific icon, use the pattern:
+
+```
+https://icons.mzrdev.com/icon/:name.svg
+```
+
+For example, to download `arrow-right.svg` with curl:
+
+```bash
+curl -o arrow-right.svg https://icons.mzrdev.com/icon/arrow-right.svg
+```
+
+You can then commit the file to your project or serve it from your own host.
+
+## Inline SVG in HTML
+
+Pasting SVG markup directly into your HTML gives you the most control — CSS properties like `fill`, `stroke`, and `color` apply to the SVG's child elements without any JavaScript.
+
+```html
+<!-- Paste the SVG source inline -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  aria-label="Arrow pointing right"
+  role="img"
+>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+</svg>
+```
+
+Inline SVGs are part of the DOM, so you can target them with CSS selectors:
+
+```css
+svg {
+  color: #6366f1; /* drives currentColor on stroke and fill */
+  transition: color 0.2s;
+}
+
+button:hover svg {
+  color: #4f46e5;
+}
+```
+
+## Load SVG dynamically with fetch()
+
+Use `fetch()` when the icon name is determined at runtime or when you want to avoid bloating your HTML with many inline SVGs.
+
+```javascript
+async function loadIcon(name, targetElement) {
+  const url = `https://icons.mzrdev.com/icon/${name}.svg`;
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(`Could not load icon: ${name}`);
+  }
+
+  const svgText = await response.text();
+  targetElement.innerHTML = svgText;
+}
+
+// Usage
+const container = document.getElementById('icon-placeholder');
+loadIcon('download', container);
+```
+
+<Tip>
+  Cache the SVG strings in a `Map` or similar structure if you load the same icon multiple times on a page. This avoids redundant network requests and speeds up repeat renders.
+</Tip>
+
+## `<img>` vs inline SVG
+
+Both approaches embed an icon on your page, but they have different trade-offs:
+
+| Aspect               | `<img>` tag                         | Inline SVG                              |
+|----------------------|-------------------------------------|-----------------------------------------|
+| CSS color control    | No — SVG is isolated                | Yes — inherits `currentColor`           |
+| DOM access           | No                                  | Yes — JS can query child elements       |
+| Markup complexity    | One line                            | Full SVG markup in HTML                 |
+| Caching              | Browser caches the file             | Must cache manually if loaded via fetch |
+| CORS requirements    | None                                | Required for cross-origin fetch         |
+| Accessibility        | Use `alt` attribute                 | Use `aria-label` + `role="img"`         |
+
+Use `<img>` when:
+- The icon color never changes
+- You want the simplest possible markup
+- The icon is loaded from a reliable CDN
+
+Use inline SVG when:
+- You need CSS-driven color changes (hover states, themes)
+- You need JavaScript to manipulate the SVG
+- You're building a design system with consistent icon styling
+
+## Accessibility
+
+### Icons with meaning
+
+When an icon conveys information on its own — like a standalone button with no visible label — add `aria-label` and `role="img"` so screen readers can announce it:
+
+```html
+<button>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="24"
+    height="24"
+    aria-label="Close dialog"
+    role="img"
+  >
+    <!-- path data -->
+  </svg>
+</button>
+```
+
+### Decorative icons
+
+When an icon appears next to visible text that already describes the action, hide it from assistive technologies with `aria-hidden="true"`:
+
+```html
+<button>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width="16"
+    height="16"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <!-- path data -->
+  </svg>
+  Download file
+</button>
+```
+
+<Note>
+  Set `focusable="false"` on inline SVGs in addition to `aria-hidden="true"`. Some versions of Internet Explorer and older browsers make SVGs focusable by default, which creates an extra, unlabeled tab stop for keyboard users.
+</Note>

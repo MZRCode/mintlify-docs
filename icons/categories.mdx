@@ -1,0 +1,149 @@
+---
+title: "Icon categories in MZR Icons"
+description: "MZR Icons organizes hundreds of SVG icons into ten categories — browse them all and filter by category via the API or the browse UI."
+---
+
+MZR Icons groups every icon into one of ten categories based on its primary use case. Knowing the category helps you find the right icon faster, whether you're browsing the website or querying the API programmatically.
+
+## All categories
+
+| Category | Description | Example icons |
+|----------|-------------|---------------|
+| `arrows` | Directional icons for flow, navigation, and sorting | `arrow-right`, `arrow-left`, `arrow-up`, `chevron-down` |
+| `ui-controls` | Common interface elements for controls and actions | `search`, `filter`, `sort`, `close`, `menu`, `plus`, `minus` |
+| `navigation` | Wayfinding and routing icons | `home`, `link`, `external-link`, `map-pin`, `compass` |
+| `social` | Social network brand icons | `github`, `twitter`, `linkedin`, `instagram`, `youtube` |
+| `media` | Audio and video playback controls | `play`, `pause`, `stop`, `volume`, `camera`, `microphone` |
+| `files` | Document and file management actions | `file`, `folder`, `upload`, `download`, `trash`, `edit` |
+| `commerce` | E-commerce and payment icons | `cart`, `credit-card`, `tag`, `package`, `wallet` |
+| `communication` | Messaging, notifications, and contact | `mail`, `phone`, `chat`, `bell`, `at-sign` |
+| `data` | Charts, tables, and information display | `chart-bar`, `pie-chart`, `database`, `table`, `info` |
+| `weather` | Weather conditions and forecasts | `sun`, `cloud`, `rain`, `wind`, `snowflake` |
+
+## Category details
+
+### Arrows
+
+The `arrows` category contains directional icons used for indicating movement, flow, or hierarchy. Use them for navigation controls, carousels, sorting indicators, and breadcrumb navigation.
+
+Representative icons: `arrow-right`, `arrow-left`, `arrow-up`, `arrow-down`, `chevron-right`, `chevron-left`, `chevron-up`, `chevron-down`, `arrow-up-right`.
+
+### UI controls
+
+The `ui-controls` category covers the interface primitives you reach for most often — search fields, filter panels, dropdowns, toggles, and action buttons.
+
+Representative icons: `search`, `filter`, `sort`, `close`, `menu`, `plus`, `minus`, `check`, `x`, `settings`, `dots-horizontal`.
+
+### Navigation
+
+The `navigation` category focuses on wayfinding within and between pages or locations. Use these for sidebars, breadcrumbs, map interfaces, and link indicators.
+
+Representative icons: `home`, `link`, `external-link`, `map-pin`, `compass`, `grid`, `list`, `sidebar`.
+
+### Social
+
+The `social` category provides recognizable brand icons for major social platforms. Use them for share buttons, profile links, and social login flows.
+
+Representative icons: `github`, `twitter`, `linkedin`, `instagram`, `youtube`, `facebook`, `tiktok`, `discord`, `slack`.
+
+<Note>Social icons are outline-style interpretations and follow the same 24px grid as all other MZR icons. Always check platform brand guidelines before using social icons in marketing materials.</Note>
+
+### Media
+
+The `media` category covers playback controls, recording, and multimedia elements used in audio players, video embeds, and streaming UIs.
+
+Representative icons: `play`, `pause`, `stop`, `rewind`, `fast-forward`, `volume`, `volume-mute`, `camera`, `microphone`, `image`.
+
+### Files
+
+The `files` category provides icons for file and document management: creating, viewing, editing, organizing, uploading, downloading, and deleting.
+
+Representative icons: `file`, `file-text`, `folder`, `folder-open`, `upload`, `download`, `trash`, `edit`, `copy`, `clipboard`.
+
+### Commerce
+
+The `commerce` category covers e-commerce workflows from browsing to checkout to fulfillment.
+
+Representative icons: `cart`, `credit-card`, `tag`, `package`, `wallet`, `receipt`, `store`, `gift`, `percent`.
+
+### Communication
+
+The `communication` category includes icons for messaging, notifications, and contact channels.
+
+Representative icons: `mail`, `mail-open`, `phone`, `chat`, `chat-bubble`, `bell`, `bell-off`, `at-sign`, `send`.
+
+### Data
+
+The `data` category provides icons for presenting, analyzing, and managing information — suited to dashboards, analytics, and settings panels.
+
+Representative icons: `chart-bar`, `chart-line`, `pie-chart`, `database`, `table`, `info`, `alert-circle`, `list-ordered`, `columns`.
+
+### Weather
+
+The `weather` category covers atmospheric conditions, useful for weather apps, travel products, and outdoor activity platforms.
+
+Representative icons: `sun`, `moon`, `cloud`, `rain`, `wind`, `snowflake`, `lightning`, `fog`, `thermometer`.
+
+## Filter by category via the API
+
+You can retrieve all icons in a specific category by passing the `category` query parameter to the list endpoint:
+
+```
+GET https://icons.mzrdev.com/api/icons?category=arrows
+```
+
+<CodeGroup>
+
+```bash curl
+curl "https://icons.mzrdev.com/api/icons?category=arrows"
+```
+
+```javascript fetch
+const response = await fetch('https://icons.mzrdev.com/api/icons?category=arrows');
+const { data } = await response.json();
+
+data.forEach((icon) => console.log(icon.name));
+// arrow-right, arrow-left, arrow-up, arrow-down, ...
+```
+
+</CodeGroup>
+
+You can also combine `category` with a `search` term to narrow results further:
+
+```bash curl
+curl "https://icons.mzrdev.com/api/icons?category=arrows&search=up"
+```
+
+To list all available categories programmatically:
+
+```bash curl
+curl "https://icons.mzrdev.com/api/categories"
+```
+
+```json response
+{
+  "data": [
+    { "name": "arrows",        "label": "Arrows",         "count": 32 },
+    { "name": "ui-controls",   "label": "UI Controls",    "count": 67 },
+    { "name": "navigation",    "label": "Navigation",     "count": 28 },
+    { "name": "social",        "label": "Social",         "count": 18 },
+    { "name": "media",         "label": "Media",          "count": 24 },
+    { "name": "files",         "label": "Files",          "count": 35 },
+    { "name": "commerce",      "label": "Commerce",       "count": 22 },
+    { "name": "communication", "label": "Communication",  "count": 19 },
+    { "name": "data",          "label": "Data",           "count": 31 },
+    { "name": "weather",       "label": "Weather",        "count": 16 }
+  ]
+}
+```
+
+## Filter in the browse UI
+
+On [icons.mzrdev.com](https://icons.mzrdev.com), you can filter icons by category without leaving the browser:
+
+1. Open [icons.mzrdev.com](https://icons.mzrdev.com).
+2. Select a category from the filter panel on the left sidebar.
+3. The icon grid updates instantly to show only icons in that category.
+4. Combine the category filter with the search box to narrow results by name.
+
+<Tip>When you know the theme of icon you need but not the exact name, start by selecting a category in the browse UI — it's often faster than searching by keyword.</Tip>

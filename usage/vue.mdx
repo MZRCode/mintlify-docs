@@ -1,0 +1,119 @@
+---
+title: "Use MZR Icons in Vue applications"
+description: "Render MZR Icons in Vue 3 with the MzrIcon component from @mzrdev/icons/vue. Supports Options API, Composition API, and app-wide global registration."
+---
+
+The `@mzrdev/icons/vue` subpath provides a `MzrIcon` Vue component that renders icons as inline SVGs. It works with both the Options API and the Composition API and can be registered globally so you don't need to import it in every component.
+
+## Installation
+
+```bash
+npm install @mzrdev/icons
+```
+
+## Local registration
+
+Import `MzrIcon` directly in the component that needs it.
+
+### Options API
+
+```vue
+<script>
+import { MzrIcon } from '@mzrdev/icons/vue';
+
+export default {
+  components: { MzrIcon },
+};
+</script>
+
+<template>
+  <div>
+    <MzrIcon name="arrow-right" :size="24" color="#111827" />
+  </div>
+</template>
+```
+
+### Composition API
+
+```vue
+<script setup>
+import { MzrIcon } from '@mzrdev/icons/vue';
+</script>
+
+<template>
+  <div>
+    <MzrIcon name="arrow-right" :size="24" color="#111827" />
+  </div>
+</template>
+```
+
+## Global registration
+
+Register `MzrIcon` once in your app's entry file to make it available in every template without importing it per-component:
+
+```javascript
+// main.js
+import { createApp } from 'vue';
+import { MzrIcon } from '@mzrdev/icons/vue';
+import App from './App.vue';
+
+const app = createApp(App);
+app.component('MzrIcon', MzrIcon);
+app.mount('#app');
+```
+
+After global registration, use `<MzrIcon>` anywhere in your templates:
+
+```vue
+<template>
+  <button>
+    <MzrIcon name="download" :size="16" aria-hidden="true" />
+    Export
+  </button>
+</template>
+```
+
+<Tip>
+  Global registration makes sense when you use icons throughout your app. If icons appear in only a few components, local imports keep your bundle more tree-shakeable.
+</Tip>
+
+## Props
+
+| Prop           | Type               | Default          | Description                                      |
+|----------------|--------------------|------------------|--------------------------------------------------|
+| `name`         | `string`           | —                | Required. The kebab-case name of the icon.       |
+| `size`         | `number \| string` | `24`             | Width and height in pixels, or any CSS value.    |
+| `color`        | `string`           | `'currentColor'` | SVG `fill` color.                                |
+| `stroke-width` | `number`           | `1.5`            | Stroke width for outlined icons.                 |
+| `class`        | `string`           | —                | CSS class applied to the `<svg>` element.        |
+
+### Sizing and color examples
+
+```vue
+<template>
+  <!-- Custom size -->
+  <MzrIcon name="star-filled" :size="32" />
+
+  <!-- Color via prop -->
+  <MzrIcon name="heart" color="#e11d48" />
+
+  <!-- Color via CSS — inherits from parent -->
+  <span style="color: #6366f1">
+    <MzrIcon name="bookmark" />
+  </span>
+
+  <!-- Custom stroke width -->
+  <MzrIcon name="arrow-right" :stroke-width="2" />
+
+  <!-- Dynamic icon name from reactive data -->
+  <MzrIcon :name="currentIcon" :size="20" />
+</template>
+```
+
+<Note>
+  When an icon appears next to visible text, add `aria-hidden="true"` to the `<MzrIcon>` element so screen readers skip the decorative SVG.
+</Note>
+
+<Warning>
+  The `stroke-width` prop uses kebab-case in Vue templates to match HTML attribute conventions. Using camelCase (`strokeWidth`) in templates will also work, but kebab-case is idiomatic Vue.
+</Warning>

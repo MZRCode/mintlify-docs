@@ -1,0 +1,148 @@
+---
+title: "Use MZR Icons in React applications"
+description: "Render MZR Icons in React using the Icon component from @mzrdev/icons/react. Control size, color, stroke width, and class. Includes useIcon() hook reference."
+---
+
+The `@mzrdev/icons/react` subpath gives you a React `<Icon>` component and a `useIcon()` hook. The component renders an inline SVG directly, so you can control its appearance with CSS and props without any extra DOM wrappers.
+
+## Installation
+
+```bash
+npm install @mzrdev/icons
+```
+
+## Basic usage
+
+Import `Icon` from the React subpath and pass an icon name to the `name` prop:
+
+```jsx
+import { Icon } from '@mzrdev/icons/react';
+
+export function App() {
+  return (
+    <div>
+      <Icon name="arrow-right" />
+    </div>
+  );
+}
+```
+
+## Props
+
+| Prop          | Type               | Default     | Description                                      |
+|---------------|--------------------|-------------|--------------------------------------------------|
+| `name`        | `IconName`         | —           | Required. The kebab-case name of the icon.       |
+| `size`        | `number \| string` | `24`        | Width and height in pixels, or any CSS value.    |
+| `color`       | `string`           | `'currentColor'` | SVG `fill` color.                           |
+| `strokeWidth` | `number`           | `1.5`       | Stroke width for outlined icons.                 |
+| `className`   | `string`           | —           | CSS class applied to the `<svg>` element.        |
+
+### Sizing and color
+
+```jsx
+import { Icon } from '@mzrdev/icons/react';
+
+export function IconExamples() {
+  return (
+    <>
+      {/* Custom size */}
+      <Icon name="star-filled" size={32} />
+
+      {/* Color via prop */}
+      <Icon name="heart" size={24} color="#e11d48" />
+
+      {/* Color via CSS — inherits from parent */}
+      <span style={{ color: '#6366f1' }}>
+        <Icon name="bookmark" />
+      </span>
+
+      {/* Custom stroke width */}
+      <Icon name="arrow-right" strokeWidth={2} />
+
+      {/* Additional CSS classes */}
+      <Icon name="x" className="close-icon" />
+    </>
+  );
+}
+```
+
+## useIcon() hook
+
+`useIcon()` returns the raw SVG string for an icon. Use it when you need the SVG markup directly — for example, to pass it to a third-party component that expects a string.
+
+```jsx
+import { useIcon } from '@mzrdev/icons/react';
+
+export function CustomIcon({ name }) {
+  const svg = useIcon(name);
+
+  return (
+    <span
+      dangerouslySetInnerHTML={{ __html: svg }}
+      aria-hidden="true"
+      style={{ display: 'inline-flex', width: 24, height: 24 }}
+    />
+  );
+}
+```
+
+## Example: icon button component
+
+This example builds a reusable button that accepts an icon name and renders it alongside a label:
+
+```jsx
+import { Icon } from '@mzrdev/icons/react';
+
+export function IconButton({ icon, label, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}
+    >
+      <Icon name={icon} size={16} />
+      {label}
+    </button>
+  );
+}
+
+// Usage
+<IconButton icon="download" label="Export CSV" onClick={handleExport} />
+<IconButton icon="trash" label="Delete" onClick={handleDelete} />
+```
+
+## Example: dynamic icons from data
+
+When you render icons based on runtime data — like navigation items or a feature list — pass the icon name as a variable:
+
+```jsx
+import { Icon } from '@mzrdev/icons/react';
+
+const navItems = [
+  { label: 'Home',     icon: 'house'      },
+  { label: 'Search',   icon: 'magnifier'  },
+  { label: 'Profile',  icon: 'user'       },
+  { label: 'Settings', icon: 'gear'       },
+];
+
+export function NavBar() {
+  return (
+    <nav>
+      {navItems.map(({ label, icon }) => (
+        <a key={label} href={`/${label.toLowerCase()}`}
+           style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Icon name={icon} size={20} aria-hidden="true" />
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+```
+
+<Tip>
+  When an icon appears next to visible text, set `aria-hidden="true"` on the `<Icon>` component so screen readers don't read out a duplicate description.
+</Tip>
+
+<Note>
+  The `name` prop is typed as `IconName`, so TypeScript will catch invalid icon names at compile time and your editor will autocomplete valid values.
+</Note>

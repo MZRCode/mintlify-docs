@@ -1,0 +1,307 @@
+---
+title: "Apply custom styles to MZR Icons"
+description: "Add CSS classes, adjust stroke width, apply animations, and integrate with Tailwind CSS. Includes accessibility guidance for decorative and meaningful icons."
+---
+
+MZR Icons expose props and standard HTML attributes that let you apply any CSS you need — from simple class names and stroke adjustments to animations and theming via CSS custom properties.
+
+## Adding CSS classes
+
+Use `className` in React or `class` in Vue to apply any CSS class to an icon.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    import { Icon } from "@mzrdev/icons/react";
+
+    <Icon name="settings" className="my-icon" />
+    ```
+
+    ```css
+    .my-icon {
+      color: #6366F1;
+      width: 24px;
+      height: 24px;
+    }
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <MzrIcon name="settings" class="my-icon" />
+    ```
+
+    ```css
+    .my-icon {
+      color: #6366F1;
+      width: 24px;
+      height: 24px;
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## Adjusting stroke width
+
+The default stroke width is 2. Use `strokeWidth` to make icons thinner or bolder.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    <Icon name="arrow-right" strokeWidth={1} />    {/* thin */}
+    <Icon name="arrow-right" strokeWidth={1.5} />  {/* medium */}
+    <Icon name="arrow-right" strokeWidth={2} />    {/* default */}
+    <Icon name="arrow-right" strokeWidth={3} />    {/* bold */}
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <MzrIcon name="arrow-right" :stroke-width="1" />    <!-- thin -->
+    <MzrIcon name="arrow-right" :stroke-width="1.5" />  <!-- medium -->
+    <MzrIcon name="arrow-right" :stroke-width="2" />    <!-- default -->
+    <MzrIcon name="arrow-right" :stroke-width="3" />    <!-- bold -->
+    ```
+  </Tab>
+</Tabs>
+
+<Tip>
+  A stroke width of 1.5 pairs well with light UI text, while 2.5–3 works for bold headings or call-to-action elements where the icon needs more visual weight.
+</Tip>
+
+## Transitions and animations
+
+Apply CSS transitions and transforms to add motion on hover or state change.
+
+<Tabs>
+  <Tab title="React + Tailwind">
+    ```jsx
+    {/* Rotate on hover */}
+    <Icon
+      name="refresh-cw"
+      className="transition-transform duration-300 hover:rotate-180"
+    />
+
+    {/* Fade color on hover */}
+    <Icon
+      name="heart"
+      className="text-gray-400 transition-colors duration-200 hover:text-red-500"
+    />
+    ```
+  </Tab>
+  <Tab title="Plain CSS">
+    ```html
+    <img
+      src="https://icons.mzrdev.com/icon/refresh-cw.svg"
+      alt="Refresh"
+      class="spin-on-hover"
+    />
+    ```
+
+    ```css
+    .spin-on-hover {
+      transition: transform 300ms ease;
+    }
+
+    .spin-on-hover:hover {
+      transform: rotate(180deg);
+    }
+    ```
+  </Tab>
+</Tabs>
+
+### Animated loading spinner
+
+Use a CSS keyframe animation to turn any circular icon into a loading indicator.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    <Icon name="loader" className="animate-spin text-indigo-500" size={24} />
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <MzrIcon name="loader" class="animate-spin text-indigo-500" :size="24" />
+    ```
+  </Tab>
+  <Tab title="Plain CSS">
+    ```html
+    <img
+      src="https://icons.mzrdev.com/icon/loader.svg"
+      alt="Loading"
+      class="spinner"
+    />
+    ```
+
+    ```css
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      animation: spin 1s linear infinite;
+      color: #6366F1;
+      width: 24px;
+      height: 24px;
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## CSS custom properties for theming
+
+Define icon colors as CSS custom properties so they respond to theme changes globally.
+
+```css
+:root {
+  --icon-primary:   #6366F1;
+  --icon-secondary: #A1A1AA;
+  --icon-danger:    #EF4444;
+}
+
+[data-theme="dark"] {
+  --icon-primary:   #818CF8;
+  --icon-secondary: #71717A;
+  --icon-danger:    #F87171;
+}
+
+.icon-primary   { color: var(--icon-primary); }
+.icon-secondary { color: var(--icon-secondary); }
+.icon-danger    { color: var(--icon-danger); }
+```
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    <Icon name="check-circle" className="icon-primary" />
+    <Icon name="alert-triangle" className="icon-danger" />
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <MzrIcon name="check-circle" class="icon-primary" />
+    <MzrIcon name="alert-triangle" class="icon-danger" />
+    ```
+  </Tab>
+</Tabs>
+
+## Tailwind CSS integration
+
+Combine size, color, stroke, and hover classes in a single expression.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    {/* Navigation icon with hover state */}
+    <Icon
+      name="home"
+      className="w-5 h-5 text-gray-500 hover:text-indigo-600 transition-colors duration-150"
+    />
+
+    {/* Badge icon — bold, colored, small */}
+    <Icon
+      name="zap"
+      className="w-4 h-4 text-amber-500"
+      strokeWidth={2.5}
+    />
+
+    {/* Hero icon — large, thin stroke */}
+    <Icon
+      name="globe"
+      className="w-16 h-16 text-indigo-400"
+      strokeWidth={1}
+    />
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <!-- Navigation icon with hover state -->
+    <MzrIcon
+      name="home"
+      class="w-5 h-5 text-gray-500 hover:text-indigo-600 transition-colors duration-150"
+    />
+
+    <!-- Badge icon — bold, colored, small -->
+    <MzrIcon
+      name="zap"
+      class="w-4 h-4 text-amber-500"
+      :stroke-width="2.5"
+    />
+
+    <!-- Hero icon — large, thin stroke -->
+    <MzrIcon
+      name="globe"
+      class="w-16 h-16 text-indigo-400"
+      :stroke-width="1"
+    />
+    ```
+  </Tab>
+</Tabs>
+
+## Accessibility
+
+How you annotate an icon depends on whether it carries meaning or is purely decorative.
+
+### Decorative icons
+
+When an icon sits next to visible text that already describes the action, hide the icon from screen readers.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    <button>
+      <Icon name="trash" aria-hidden="true" />
+      Delete file
+    </button>
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <button>
+      <MzrIcon name="trash" aria-hidden="true" />
+      Delete file
+    </button>
+    ```
+  </Tab>
+  <Tab title="HTML">
+    ```html
+    <button>
+      <img src="https://icons.mzrdev.com/icon/trash.svg" alt="" aria-hidden="true" />
+      Delete file
+    </button>
+    ```
+  </Tab>
+</Tabs>
+
+### Meaningful icons
+
+When an icon is the only visual label for an action (e.g., an icon-only button), provide an accessible label.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    {/* Icon-only button */}
+    <button aria-label="Delete file">
+      <Icon name="trash" aria-hidden="true" />
+    </button>
+
+    {/* Standalone meaningful icon */}
+    <Icon name="alert-triangle" aria-label="Warning" role="img" />
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <!-- Icon-only button -->
+    <button aria-label="Delete file">
+      <MzrIcon name="trash" aria-hidden="true" />
+    </button>
+
+    <!-- Standalone meaningful icon -->
+    <MzrIcon name="alert-triangle" aria-label="Warning" role="img" />
+    ```
+  </Tab>
+</Tabs>
+
+<Warning>
+  Never rely on an icon alone to communicate state like errors or warnings. Always pair it with visible text or a tooltip so the meaning is clear to all users.
+</Warning>

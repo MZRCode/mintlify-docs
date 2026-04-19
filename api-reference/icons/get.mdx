@@ -1,0 +1,103 @@
+---
+title: "GET /api/icons/:name — fetch a single icon"
+description: "GET /api/icons/:name fetches the full details for one icon: its category, search tags, and raw SVG markup ready to inject or render."
+---
+
+The get icon endpoint returns the full details for one icon, including its category, tags, and raw SVG markup. Use it when you know the exact icon name and want to embed the SVG directly in your application.
+
+```
+GET https://icons.mzrdev.com/api/icons/:name
+```
+
+## Path parameters
+
+<ParamField path="name" type="string" required>
+  The kebab-case name of the icon (e.g., `arrow-right`, `chevron-down`). Use the [list](/api-reference/icons/list) or [search](/api-reference/icons/search) endpoints to discover valid icon names.
+</ParamField>
+
+## Response fields
+
+<ResponseField name="name" type="string" required>
+  The icon name in kebab-case.
+</ResponseField>
+
+<ResponseField name="category" type="string" required>
+  The category slug the icon belongs to.
+</ResponseField>
+
+<ResponseField name="tags" type="string[]" required>
+  An array of search tags associated with the icon.
+</ResponseField>
+
+<ResponseField name="svg" type="string" required>
+  The raw SVG markup. You can inject this string directly into the DOM or save it as a `.svg` file.
+</ResponseField>
+
+## Not found response
+
+If you request an icon name that does not exist, the API returns `404 Not Found`:
+
+```json
+{
+  "error": "Icon not found"
+}
+```
+
+## Code examples
+
+<CodeGroup>
+
+```bash curl
+curl "https://icons.mzrdev.com/api/icons/arrow-right"
+```
+
+```javascript JavaScript
+const response = await fetch(
+  "https://icons.mzrdev.com/api/icons/arrow-right"
+);
+
+if (!response.ok) {
+  const { error } = await response.json();
+  throw new Error(error); // "Icon not found"
+}
+
+const icon = await response.json();
+
+// Inject the SVG into the DOM
+document.getElementById("icon-container").innerHTML = icon.svg;
+```
+
+```python Python
+import requests
+
+response = requests.get("https://icons.mzrdev.com/api/icons/arrow-right")
+
+if response.status_code == 404:
+    print(response.json()["error"])  # "Icon not found"
+else:
+    icon = response.json()
+    print(icon["svg"])
+```
+
+</CodeGroup>
+
+## Example response
+
+```json
+{
+  "name": "arrow-right",
+  "category": "arrows",
+  "tags": ["direction", "next", "forward"],
+  "svg": "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M5 12h14M12 5l7 7-7 7'/></svg>"
+}
+```
+
+<Tip>
+If you only need to display an icon in an `<img>` tag, you can skip the API call and reference the CDN URL directly:
+
+```html
+<img src="https://icons.mzrdev.com/icon/arrow-right.svg" alt="Arrow right" />
+```
+
+The CDN URL is faster for static display and requires no JavaScript.
+</Tip>

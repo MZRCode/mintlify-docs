@@ -1,0 +1,171 @@
+---
+title: "Customize icon colors in MZR Icons"
+description: "Change icon colors using the color prop, CSS, or design tokens. Icons use currentColor by default, inheriting the surrounding text color automatically."
+---
+
+MZR Icons use `currentColor` by default, which means they inherit the CSS `color` value of their parent element. You can override this with the `color` prop, a CSS style, or any utility class that sets `color`.
+
+## Default behavior: `currentColor`
+
+Because icons inherit `currentColor`, you can control their color by setting `color` on a parent element — no extra props needed.
+
+```html
+<!-- The icon takes the color of its container -->
+<div style="color: #6366F1">
+  <img src="https://icons.mzrdev.com/icon/star.svg" alt="Star" />
+</div>
+```
+
+This makes icons work seamlessly inside buttons, links, and other components that already have a text color defined.
+
+## Using the `color` prop
+
+Pass a `color` value directly to pin an icon to a specific color regardless of its parent.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    import { Icon } from "@mzrdev/icons/react";
+
+    export default function Example() {
+      return (
+        <>
+          <Icon name="star" color="#6366F1" />           {/* hex */}
+          <Icon name="star" color="rgb(99, 102, 241)" /> {/* RGB */}
+          <Icon name="star" color="hsl(239, 84%, 67%)" />{/* HSL */}
+          <Icon name="star" color="var(--color-brand)" />{/* CSS variable */}
+        </>
+      );
+    }
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <template>
+      <MzrIcon name="star" color="#6366F1" />            <!-- hex -->
+      <MzrIcon name="star" color="rgb(99, 102, 241)" />  <!-- RGB -->
+      <MzrIcon name="star" color="hsl(239, 84%, 67%)" /> <!-- HSL -->
+      <MzrIcon name="star" color="var(--color-brand)" /> <!-- CSS variable -->
+    </template>
+
+    <script setup>
+    import { MzrIcon } from "@mzrdev/icons/vue";
+    </script>
+    ```
+  </Tab>
+</Tabs>
+
+## Using CSS classes
+
+Set color using Tailwind text-color utilities or your own CSS classes.
+
+<Tabs>
+  <Tab title="React + Tailwind">
+    ```jsx
+    <Icon name="star" className="text-indigo-500" />
+    <Icon name="star" className="text-emerald-600" />
+    <Icon name="star" className="text-red-400" />
+    ```
+  </Tab>
+  <Tab title="Vue + Tailwind">
+    ```vue
+    <MzrIcon name="star" class="text-indigo-500" />
+    <MzrIcon name="star" class="text-emerald-600" />
+    <MzrIcon name="star" class="text-red-400" />
+    ```
+  </Tab>
+  <Tab title="Plain CSS">
+    ```css
+    .icon-brand { color: #6366F1; }
+    .icon-success { color: #059669; }
+    .icon-danger { color: #EF4444; }
+    ```
+
+    ```html
+    <img src="https://icons.mzrdev.com/icon/star.svg" alt="Star" class="icon-brand" />
+    ```
+  </Tab>
+</Tabs>
+
+<Tip>
+  Tailwind text-color classes work because the icon SVG uses `currentColor`. Any CSS property that sets `color` applies to the icon automatically.
+</Tip>
+
+## Color formats
+
+The `color` prop and CSS both accept any valid CSS color value.
+
+| Format | Example |
+|--------|---------|
+| Hex | `#6366F1` |
+| RGB | `rgb(99, 102, 241)` |
+| HSL | `hsl(239, 84%, 67%)` |
+| CSS variable | `var(--color-brand)` |
+| Named color | `indigo` |
+
+## Dark mode
+
+Because icons inherit `currentColor`, they adapt to dark mode automatically when you change the parent element's `color` value.
+
+<Tabs>
+  <Tab title="React + Tailwind">
+    ```jsx
+    <Icon name="moon" className="text-gray-800 dark:text-gray-200" />
+    ```
+  </Tab>
+  <Tab title="Vue + Tailwind">
+    ```vue
+    <MzrIcon name="moon" class="text-gray-800 dark:text-gray-200" />
+    ```
+  </Tab>
+  <Tab title="CSS custom properties">
+    ```css
+    :root {
+      --icon-color: #1F2937;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --icon-color: #F3F4F6;
+      }
+    }
+
+    .icon {
+      color: var(--icon-color);
+    }
+    ```
+
+    ```html
+    <img src="https://icons.mzrdev.com/icon/moon.svg" alt="Dark mode" class="icon" />
+    ```
+  </Tab>
+</Tabs>
+
+## Fill and stroke on multi-color icons
+
+Some icons support independent fill and stroke colors. For these icons, `color` sets the stroke, and `fill` sets the interior fill.
+
+<Tabs>
+  <Tab title="React">
+    ```jsx
+    {/* Outlined star with a colored fill */}
+    <Icon name="star" color="#6366F1" fill="#C7D2FE" />
+
+    {/* Fully filled */}
+    <Icon name="star" color="#6366F1" fill="#6366F1" />
+    ```
+  </Tab>
+  <Tab title="Vue">
+    ```vue
+    <!-- Outlined star with a colored fill -->
+    <MzrIcon name="star" color="#6366F1" fill="#C7D2FE" />
+
+    <!-- Fully filled -->
+    <MzrIcon name="star" color="#6366F1" fill="#6366F1" />
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  Not all icons support separate fill values. Check the icon detail page in the MZR Icons catalog to confirm whether an icon exposes a `fill` prop.
+</Note>

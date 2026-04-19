@@ -1,0 +1,181 @@
+---
+title: "Install MZR Icons in your project"
+description: "Add MZR Icons to your project via CDN URL, npm package, or REST API. No account required. Choose the method that fits your stack and start in minutes."
+---
+
+MZR Icons supports three integration methods. The CDN requires no installation at all — just reference an icon URL. The npm package gives you React and Vue components with full prop-based customization. The REST API lets you fetch icon data programmatically from any environment.
+
+<Tabs>
+  <Tab title="CDN">
+    The CDN is the simplest way to use MZR Icons. No account, no install, no build step — just a URL.
+
+    **Embed an icon as an image:**
+
+    ```html
+    <img
+      src="https://icons.mzrdev.com/icon/check-circle.svg"
+      alt="Check circle"
+      width="24"
+      height="24"
+    />
+    ```
+
+    **Use as a CSS background image:**
+
+    ```css
+    .icon-check {
+      background-image: url('https://icons.mzrdev.com/icon/check-circle.svg');
+      background-size: contain;
+      background-repeat: no-repeat;
+      width: 24px;
+      height: 24px;
+    }
+    ```
+
+    **CDN URL pattern:**
+
+    ```
+    https://icons.mzrdev.com/icon/:name.svg
+    ```
+
+    Replace `:name` with any icon name from the [icon library](/icons/overview). For example:
+
+    - `https://icons.mzrdev.com/icon/arrow-right.svg`
+    - `https://icons.mzrdev.com/icon/github.svg`
+    - `https://icons.mzrdev.com/icon/menu.svg`
+
+    <Note>
+      CDN icons are cached at the edge. There is no rate limit for standard usage, and no API key is needed.
+    </Note>
+  </Tab>
+
+  <Tab title="npm">
+    Install the `@mzrdev/icons` package to use React or Vue components with prop-based size, color, and stroke-width control.
+
+    **Install the package:**
+
+    <CodeGroup>
+
+    ```bash npm
+    npm install @mzrdev/icons
+    ```
+
+    ```bash yarn
+    yarn add @mzrdev/icons
+    ```
+
+    ```bash pnpm
+    pnpm add @mzrdev/icons
+    ```
+
+    </CodeGroup>
+
+    **Use in React:**
+
+    ```jsx src/App.jsx
+    import { Icon } from '@mzrdev/icons/react';
+
+    export default function App() {
+      return (
+        <Icon
+          name="arrow-right"
+          size={24}
+          color="#6366F1"
+          strokeWidth={1.5}
+        />
+      );
+    }
+    ```
+
+    **Use in Vue:**
+
+    ```vue src/App.vue
+    <script setup>
+    import { Icon } from '@mzrdev/icons/vue';
+    </script>
+
+    <template>
+      <Icon
+        name="arrow-right"
+        :size="24"
+        color="#6366F1"
+        :stroke-width="1.5"
+      />
+    </template>
+    ```
+
+    **Import raw SVG strings** (framework-agnostic):
+
+    ```javascript
+    import { ArrowRight } from '@mzrdev/icons';
+
+    // ArrowRight is a raw SVG string — inject it directly into the DOM
+    document.getElementById('icon-container').innerHTML = ArrowRight;
+    ```
+
+    <Tip>
+      Tree shaking is supported. Only the icons you import are included in your bundle.
+    </Tip>
+  </Tab>
+
+  <Tab title="API">
+    The REST API lets you fetch icon SVG markup and metadata from any environment — server-side code, build scripts, or non-JavaScript projects.
+
+    **Fetch a single icon by name:**
+
+    ```bash
+    curl https://icons.mzrdev.com/api/icons/arrow-right
+    ```
+
+    **Response:**
+
+    ```json
+    {
+      "name": "arrow-right",
+      "category": "arrows",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" ...>...</svg>",
+      "tags": ["arrow", "direction", "right", "next"]
+    }
+    ```
+
+    **Search icons by keyword:**
+
+    ```bash
+    curl "https://icons.mzrdev.com/api/icons?search=arrow&category=arrows"
+    ```
+
+    **Base URL:** `https://icons.mzrdev.com/api`
+
+    See the [API reference](/api-reference/introduction) for the full endpoint list, query parameters, and response schemas.
+
+    <Note>
+      The REST API does not require authentication for read operations. Rate limits apply for high-volume usage — see the [API reference](/api-reference/introduction) for details.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Requirements
+
+| Method | Requirements |
+| ------ | ------------ |
+| CDN | Any modern browser or HTTP client. No Node.js required. |
+| npm package | Node.js 16 or later. React 17+ or Vue 3+ for framework components. |
+| REST API | Any HTTP client. No special runtime requirements. |
+
+<Warning>
+  The npm package's React and Vue components require React 17+ and Vue 3+ respectively. If you're on an older version, use the CDN or REST API instead.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="CDN usage" icon="globe" href="/usage/cdn">
+    Embedding patterns, URL parameters, and CDN best practices.
+  </Card>
+  <Card title="React components" icon="react" href="/usage/react">
+    Full prop reference and examples for the React `<Icon>` component.
+  </Card>
+  <Card title="Vue components" icon="vuejs" href="/usage/vue">
+    Full prop reference and examples for the Vue `<Icon>` component.
+  </Card>
+</CardGroup>

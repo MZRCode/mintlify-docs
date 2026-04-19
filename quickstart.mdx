@@ -1,0 +1,153 @@
+---
+title: "Get started with MZR Icons"
+description: "Display your first MZR icon in minutes. This guide walks you through the CDN approach — no install required — and points you to framework-specific options."
+---
+
+The fastest way to use MZR Icons is the CDN: paste a single URL into an `<img>` tag and you're done. This page walks you through that path, then shows you how to install the npm package when you're ready for React or Vue components.
+
+<Steps>
+  <Step title="Pick an icon">
+    Browse the [icon library](/icons/overview) to find the icon you want. Each icon has a name — for example, `arrow-right`, `check-circle`, or `github` — that you'll use in the URL or component.
+
+    <Tip>
+      Use the [search page](/icons/search) to find icons by keyword. You can filter by category, such as arrows, social media, or UI controls.
+    </Tip>
+  </Step>
+
+  <Step title="Add the icon to your page">
+    Reference the icon directly in an `<img>` tag using the CDN URL pattern:
+
+    ```
+    https://icons.mzrdev.com/icon/:name.svg
+    ```
+
+    Replace `:name` with the icon name you chose. For example, to display the `arrow-right` icon:
+
+    ```html index.html
+    <img
+      src="https://icons.mzrdev.com/icon/arrow-right.svg"
+      alt="Arrow right"
+      width="24"
+      height="24"
+    />
+    ```
+
+    You can also use the URL anywhere SVGs are accepted — CSS `background-image`, an inline `<svg>` `src`, or a `<link>` in your markup.
+
+    <Note>
+      No API key is required for CDN access. Icons are served from edge locations worldwide for fast load times.
+    </Note>
+  </Step>
+
+  <Step title="Customize size and color">
+    You can control an icon's size and color using standard CSS or HTML attributes.
+
+    **Resize with `width` and `height`:**
+
+    ```html index.html
+    <img
+      src="https://icons.mzrdev.com/icon/star.svg"
+      alt="Star"
+      width="48"
+      height="48"
+    />
+    ```
+
+    **Tint with CSS `filter` (for inline use):**
+
+    ```html index.html
+    <img
+      src="https://icons.mzrdev.com/icon/star.svg"
+      alt="Star"
+      width="32"
+      height="32"
+      style="filter: invert(42%) sepia(100%) saturate(600%) hue-rotate(200deg);"
+    />
+    ```
+
+    **Or embed the SVG inline for full color control:**
+
+    ```html index.html
+    <!-- Fetch the SVG and paste it inline, then style with CSS -->
+    <svg width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- SVG path content here -->
+    </svg>
+    ```
+
+    <Tip>
+      For precise color control without CSS filters, use the npm package's `<Icon>` component, which accepts a `color` prop directly. See step 4 below.
+    </Tip>
+  </Step>
+
+  <Step title="Install the npm package (optional)">
+    If you're building with React or Vue, install `@mzrdev/icons` for native framework components with full prop-based customization.
+
+    <Tabs>
+      <Tab title="npm">
+        ```bash
+        npm install @mzrdev/icons
+        ```
+      </Tab>
+      <Tab title="yarn">
+        ```bash
+        yarn add @mzrdev/icons
+        ```
+      </Tab>
+      <Tab title="pnpm">
+        ```bash
+        pnpm add @mzrdev/icons
+        ```
+      </Tab>
+    </Tabs>
+
+    Then use the `<Icon>` component in your React or Vue app:
+
+    <CodeGroup>
+
+    ```jsx React
+    import { Icon } from '@mzrdev/icons/react';
+
+    export default function App() {
+      return (
+        <Icon
+          name="arrow-right"
+          size={24}
+          color="#6366F1"
+          strokeWidth={1.5}
+        />
+      );
+    }
+    ```
+
+    ```vue Vue
+    <script setup>
+    import { Icon } from '@mzrdev/icons/vue';
+    </script>
+
+    <template>
+      <Icon
+        name="arrow-right"
+        :size="24"
+        color="#6366F1"
+        :stroke-width="1.5"
+      />
+    </template>
+    ```
+
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="CDN usage" icon="globe" href="/usage/cdn">
+    All CDN URL options, query parameters, and embedding patterns.
+  </Card>
+  <Card title="React components" icon="react" href="/usage/react">
+    Full prop reference and examples for the React `<Icon>` component.
+  </Card>
+  <Card title="Vue components" icon="vuejs" href="/usage/vue">
+    Full prop reference and examples for the Vue `<Icon>` component.
+  </Card>
+</CardGroup>

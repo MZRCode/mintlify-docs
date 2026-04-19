@@ -1,0 +1,138 @@
+---
+title: "Search and discover icons in MZR Icons"
+description: "Find the right icon by name or keyword using the MZR Icons browser UI or the REST API — with filtering by category and search term."
+---
+
+MZR Icons gives you two ways to find icons: a visual browser at [icons.mzrdev.com](https://icons.mzrdev.com) and a REST API you can query from your terminal or application. Both support keyword search and category filtering.
+
+## Browser search
+
+The fastest way to explore icons visually is the [MZR Icons website](https://icons.mzrdev.com).
+
+1. Go to [icons.mzrdev.com](https://icons.mzrdev.com).
+2. Type a keyword into the search box at the top of the page — results update as you type.
+3. Optionally select a category from the left sidebar to narrow results to a specific theme.
+4. Click any icon to copy its name, CDN URL, or SVG code.
+
+<Tip>If your first search returns no results, try a synonym. The icon you want might be named `close` instead of `x`, or `mail` instead of `envelope`.</Tip>
+
+## API search
+
+You can search the icon library programmatically using the `search` query parameter on the list endpoint.
+
+### Search by keyword
+
+```
+GET https://icons.mzrdev.com/api/icons?search=arrow
+```
+
+<CodeGroup>
+
+```bash curl
+curl "https://icons.mzrdev.com/api/icons?search=arrow"
+```
+
+```javascript fetch
+const response = await fetch('https://icons.mzrdev.com/api/icons?search=arrow');
+const { data, meta } = await response.json();
+
+console.log(`Found ${meta.total} icons`);
+data.forEach((icon) => console.log(icon.name));
+```
+
+</CodeGroup>
+
+**Example response:**
+
+```json
+{
+  "data": [
+    { "name": "arrow-right", "category": "arrows", "tags": ["direction", "next"], "svg": "<svg>...</svg>" },
+    { "name": "arrow-left",  "category": "arrows", "tags": ["direction", "back"], "svg": "<svg>...</svg>" },
+    { "name": "arrow-up",    "category": "arrows", "tags": ["direction", "up"],   "svg": "<svg>...</svg>" }
+  ],
+  "meta": {
+    "total": 8,
+    "page": 1,
+    "limit": 50
+  }
+}
+```
+
+### Filter by category
+
+Retrieve all icons in a specific category using the `category` parameter:
+
+```
+GET https://icons.mzrdev.com/api/icons?category=arrows
+```
+
+```bash curl
+curl "https://icons.mzrdev.com/api/icons?category=arrows"
+```
+
+### Combine category and keyword
+
+Pass both parameters together to search within a specific category:
+
+```
+GET https://icons.mzrdev.com/api/icons?category=arrows&search=up
+```
+
+<CodeGroup>
+
+```bash curl
+curl "https://icons.mzrdev.com/api/icons?category=arrows&search=up"
+```
+
+```javascript fetch
+const params = new URLSearchParams({ category: 'arrows', search: 'up' });
+const response = await fetch(`https://icons.mzrdev.com/api/icons?${params}`);
+const data = await response.json();
+
+console.log(data.icons);
+// ['arrow-up', 'arrow-up-right', 'arrow-up-left', 'chevron-up']
+```
+
+</CodeGroup>
+
+## Tips for finding icons
+
+**Try synonyms.** Icon names follow common conventions, but if `x` returns nothing, try `close` or `dismiss`. If `envelope` returns nothing, try `mail`. When in doubt, think of the action rather than the object.
+
+**Browse by category when you know the theme.** If you need a payment-related icon, filter to `commerce` and scan visually. Categories are listed in the [categories reference](/icons/categories).
+
+**Use the API to power your own search UI.** The search endpoint is designed to be lightweight and fast — you can call it from a frontend input handler to build autocomplete or a custom icon picker inside your app.
+
+```javascript icon-picker.js
+// Simple autocomplete example
+async function searchIcons(query) {
+  if (!query) return [];
+
+  const response = await fetch(
+    `https://icons.mzrdev.com/api/icons?search=${encodeURIComponent(query)}`
+  );
+  const data = await response.json();
+  return data.data.map((icon) => icon.name);
+}
+
+// Wire up to an input field
+document.querySelector('#icon-search').addEventListener('input', async (e) => {
+  const results = await searchIcons(e.target.value);
+  console.log(results);
+});
+```
+
+<Note>The API does not require authentication. All endpoints are publicly accessible.</Note>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="Can I request a new icon?">
+    Yes. Submit icon requests as GitHub issues on the MZR Icons repository. Include the icon name you'd suggest (in kebab-case), the category it belongs to, and a brief description of its intended use. The team reviews requests regularly and prioritizes additions based on demand.
+  </Accordion>
+
+  <Accordion title="Are icons available in multiple styles?">
+    MZR Icons ships in a single style: outline/stroke. Every icon is drawn on a consistent 24px grid with uniform stroke widths, so icons look cohesive when used together. There are no filled, duotone, or thin variants at this time.
+  </Accordion>
+</AccordionGroup>

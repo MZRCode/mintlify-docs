@@ -1,0 +1,86 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "name": "MZR Icons",
+  "colors": {
+    "primary": "#6366F1",
+    "light": "#818CF8",
+    "dark": "#4F46E5"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Usage",
+            "pages": [
+              "usage/cdn",
+              "usage/npm-package",
+              "usage/react",
+              "usage/vue",
+              "usage/svg"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/size",
+              "customization/color",
+              "customization/styling"
+            ]
+          },
+          {
+            "group": "Icon Library",
+            "pages": [
+              "icons/overview",
+              "icons/categories",
+              "icons/search"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/icons/list",
+              "api-reference/icons/get",
+              "api-reference/icons/search",
+              "api-reference/categories"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/mzrdev"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/mzrdev"
+    }
+  }
+}
